@@ -7,6 +7,11 @@ except ImportError:
     pass
 
 # --- EXTENSIONS LINKED HERE ---
+import os
+archive_dir = os.path.join(os.path.dirname(__file__), 'archive')
+if os.path.exists(archive_dir) and archive_dir not in sys.path:
+    sys.path.insert(0, archive_dir)
+
 import database
 from system_control import SystemController
 from profile_manager import ProfileManager
